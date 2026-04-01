@@ -1,0 +1,64 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.11.35303.130
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetacortexITAdminPanel", "MetacortexITAdminPanel\MetacortexITAdminPanel.csproj", "{6407286E-44F9-44FA-AC3F-2705F2F787E0}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Library", "Library", "{E179CB35-A348-4622-B31D-48BC8A671F6B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetacortexITAdminPanel.Common", "MetacortexITAdminPanel.Common\MetacortexITAdminPanel.Common.csproj", "{473ADEE4-5028-4459-BFF6-5F0D9119DE66}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetacortexITAdminPanel.Data", "MetacortexITAdminPanel.Data\MetacortexITAdminPanel.Data.csproj", "{D12A4097-BFA6-41F6-8C1E-8FF768C60F20}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetacortexITAdminPanel.Domain", "MetacortexITAdminPanel.Domain\MetacortexITAdminPanel.Domain.csproj", "{F376D7CA-42D3-496B-AE55-2E67C519EA23}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetacortexITAdminPanel.Postgres", "MetacortexITAdminPanel.Postgres\MetacortexITAdminPanel.Postgres.csproj", "{469A8EEB-9F64-4C1A-AEB9-BC27FF611802}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MetacortexITAdminPanel.Service", "MetacortexITAdminPanel.Service\MetacortexITAdminPanel.Service.csproj", "{78CB1D12-448C-4300-9996-BB93859582B0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6407286E-44F9-44FA-AC3F-2705F2F787E0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6407286E-44F9-44FA-AC3F-2705F2F787E0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6407286E-44F9-44FA-AC3F-2705F2F787E0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6407286E-44F9-44FA-AC3F-2705F2F787E0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{473ADEE4-5028-4459-BFF6-5F0D9119DE66}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{473ADEE4-5028-4459-BFF6-5F0D9119DE66}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{473ADEE4-5028-4459-BFF6-5F0D9119DE66}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{473ADEE4-5028-4459-BFF6-5F0D9119DE66}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D12A4097-BFA6-41F6-8C1E-8FF768C60F20}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D12A4097-BFA6-41F6-8C1E-8FF768C60F20}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D12A4097-BFA6-41F6-8C1E-8FF768C60F20}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D12A4097-BFA6-41F6-8C1E-8FF768C60F20}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F376D7CA-42D3-496B-AE55-2E67C519EA23}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F376D7CA-42D3-496B-AE55-2E67C519EA23}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F376D7CA-42D3-496B-AE55-2E67C519EA23}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F376D7CA-42D3-496B-AE55-2E67C519EA23}.Release|Any CPU.Build.0 = Release|Any CPU
+		{469A8EEB-9F64-4C1A-AEB9-BC27FF611802}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{469A8EEB-9F64-4C1A-AEB9-BC27FF611802}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{469A8EEB-9F64-4C1A-AEB9-BC27FF611802}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{469A8EEB-9F64-4C1A-AEB9-BC27FF611802}.Release|Any CPU.Build.0 = Release|Any CPU
+		{78CB1D12-448C-4300-9996-BB93859582B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{78CB1D12-448C-4300-9996-BB93859582B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{78CB1D12-448C-4300-9996-BB93859582B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{78CB1D12-448C-4300-9996-BB93859582B0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{473ADEE4-5028-4459-BFF6-5F0D9119DE66} = {E179CB35-A348-4622-B31D-48BC8A671F6B}
+		{D12A4097-BFA6-41F6-8C1E-8FF768C60F20} = {E179CB35-A348-4622-B31D-48BC8A671F6B}
+		{F376D7CA-42D3-496B-AE55-2E67C519EA23} = {E179CB35-A348-4622-B31D-48BC8A671F6B}
+		{469A8EEB-9F64-4C1A-AEB9-BC27FF611802} = {E179CB35-A348-4622-B31D-48BC8A671F6B}
+		{78CB1D12-448C-4300-9996-BB93859582B0} = {E179CB35-A348-4622-B31D-48BC8A671F6B}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3FE0478B-FE13-4B2B-A8EC-59D1962EE973}
+	EndGlobalSection
+EndGlobal

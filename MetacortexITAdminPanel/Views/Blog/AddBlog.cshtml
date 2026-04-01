@@ -1,0 +1,323 @@
+﻿@using MetacortexITAdminPanel.Domain;
+@using MetacortexITAdminPanel.Common.Utility;
+@model NewsEventDTO;
+
+<!-- ===================== PAGE TITLE ===================== -->
+<div class="page-title">
+	<div class="row container-fluid">
+		<div class="col-6">
+			<h4>Add Blog</h4>
+		</div>
+		<div class="col-6">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item">
+					<a asp-action="Dashboard" asp-controller="Dashboard">
+						<svg class="stroke-icon">
+							<use href="/assets/svg/icon-sprite.svg#stroke-home"></use>
+						</svg>
+					</a>
+				</li>
+				<li class="breadcrumb-item">Blog</li>
+				<li class="breadcrumb-item active">Add Blog</li>
+			</ol>
+		</div>
+	</div>
+</div>
+
+<!-- ===================== FORM ===================== -->
+<div class="container-fluid">
+	<div class="row">
+		<div class="col-sm-12">
+
+			<form id="blogForm"
+				  asp-action="SubmitBlogRecord"
+				  asp-controller="Blog"
+				  method="post"
+				  enctype="multipart/form-data">
+
+
+				<input type="hidden" asp-for="BlogId" />
+				<!-- ===================== BASIC BLOG DETAILS ===================== -->
+				<div class="card">
+					<div class="card-body add-post">
+
+						<!-- Blog Title -->
+						<div class="row mb-3">
+							<label asp-for="BlogTitle" class="col-lg-2 col-md-4 col-sm-12 mt-2"></label>
+							<div class="col-lg-10 col-md-12 col-sm-12">
+								<input asp-for="BlogTitle"
+									   class="form-control w-100 rounded"
+									   onchange="generateMetaUrl(this)" />
+								<span asp-validation-for="BlogTitle" class="text-danger"></span>
+							</div>
+						</div>
+
+						<!-- Thumbnail -->
+						<div class="row mb-3">
+							<label asp-for="Thumbnail" class="col-lg-2 col-md-4 col-sm-12 mt-2">Thumbnail</label>
+							<div class="col-lg-10 col-md-12 col-sm-12">
+								<input asp-for="Thumbnail"
+									   type="file"
+									   class="form-control w-100 rounded"
+									   onchange="previewImage(this, '#blogThumbnailPreview')"
+									   accept="image/*" />
+								<div id="blogThumbnailPreview" class="mt-2">
+									@if (!string.IsNullOrEmpty(Model?.ThumbnailLink))
+									{
+										<img style="max-height:200px" class="img-fluid" src="@CommonHelper.GetFullImagePath(Model.ThumbnailLink)" />
+									}
+								</div>
+								<input asp-for="@Model.ThumbnailLink" hidden />
+
+							</div>
+						</div>
+
+						<!-- Thumbnail Alt -->
+						<div class="row mb-3">
+							<label asp-for="ThumbnailAltText" class="col-lg-2 col-md-4 col-sm-12 mt-2"></label>
+							<div class="col-lg-10 col-md-12 col-sm-12">
+								<input asp-for="ThumbnailAltText"
+									   class="form-control w-100 rounded" />
+								<span asp-validation-for="ThumbnailAltText" class="text-danger"></span>
+							</div>
+						</div>
+
+						<!-- Blog Content -->
+						<div class="row mb-3">
+							<label asp-for="BlogContent" class="col-lg-2 col-md-4 col-sm-12 mt-2">Blog Content</label>
+							<div class="col-lg-10 col-md-12 col-sm-12">
+								<textarea id="BlogEditor"></textarea>
+								<textarea asp-for="BlogContent" id="BlogContent" hidden></textarea>
+								<span asp-validation-for="BlogContent" class="text-danger"></span>
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+				<!-- ===================== SEO DETAILS ===================== -->
+				<div class="card">
+					<div class="card-body add-post">
+
+						<h5 class="mb-3">SEO Settings</h5>
+
+						<!-- Meta Title -->
+						<div class="row mb-3">
+							<label asp-for="MetaTitle" class="col-lg-2 col-md-4 col-sm-12 mt-2"></label>
+							<div class="col-lg-10 col-md-12 col-sm-12">
+								<input asp-for="MetaTitle" class="form-control w-100 rounded" />
+							</div>
+						</div>
+
+						<!-- Meta Description -->
+						<div class="row mb-3">
+							<label asp-for="MetaDescription" class="col-lg-2 col-md-4 col-sm-12 mt-2"></label>
+							<div class="col-lg-10 col-md-12 col-sm-12">
+								<textarea asp-for="MetaDescription"
+										  class="form-control w-100 rounded"
+										  rows="3"></textarea>
+							</div>
+						</div>
+
+						<!-- Meta Keywords -->
+						<div class="row mb-3">
+							<label asp-for="MetaKeywords" class="col-lg-2 col-md-4 col-sm-12 mt-2"></label>
+							<div class="col-lg-10 col-md-12 col-sm-12">
+								<input asp-for="MetaKeywords" class="form-control w-100 rounded" />
+							</div>
+						</div>
+
+						<!-- Meta URL -->
+						<div class="row mb-3">
+							<label asp-for="MetaUrl" class="col-lg-2 col-md-4 col-sm-12 mt-2"></label>
+							<div class="col-lg-10 col-md-12 col-sm-12">
+								<input asp-for="MetaUrl"
+									   id="metaUrl"
+									   class="form-control w-100 rounded" />
+								<span asp-validation-for="MetaUrl" class="text-danger"></span>
+							</div>
+						</div>
+
+
+
+					</div>
+				</div>
+
+				<!-- ===================== SOCIAL MEDIA ===================== -->
+				<div class="card">
+					<div class="card-body add-post">
+
+						<h5 class="mb-3">Social Media</h5>
+
+						<!-- OG Title -->
+						<div class="row mb-3">
+							<label asp-for="OgTitle" class="col-lg-2 col-md-4 col-sm-12 mt-2"></label>
+							<div class="col-lg-10 col-md-12 col-sm-12">
+								<input asp-for="OgTitle" class="form-control w-100 rounded" />
+							</div>
+						</div>
+
+						<!-- OG Description -->
+						<div class="row mb-3">
+							<label asp-for="OgDescription" class="col-lg-2 col-md-4 col-sm-12 mt-2"></label>
+							<div class="col-lg-10 col-md-12 col-sm-12">
+								<textarea asp-for="OgDescription"
+										  class="form-control w-100 rounded"
+										  rows="3"></textarea>
+							</div>
+						</div>
+
+						<!-- OG Image -->
+						<div class="row mb-3">
+							<label asp-for="OgImage" class="col-lg-2 col-md-4 col-sm-12 mt-2">OG Image</label>
+							<div class="col-lg-10 col-md-12 col-sm-12">
+								<input asp-for="OgImage"
+									   type="file" onchange="previewImage(this, '#ogImagePreview')"
+									   class="form-control w-100 rounded"
+									   accept="image/*" />
+								<div id="ogImagePreview" class="mt-2">
+									@if (!string.IsNullOrEmpty(Model?.OgImageLink))
+									{
+										<img style="max-height:200px" class="img-fluid" src="@CommonHelper.GetFullImagePath(Model.OgImageLink)" />
+									}
+								</div>
+								<input asp-for="@Model.OgImageLink" hidden />
+							</div>
+						</div>
+
+						<!-- Twitter Card -->
+						<div class="row mb-3">
+							<label asp-for="TwitterCard" class="col-lg-2 col-md-4 col-sm-12 mt-2"></label>
+							<div class="col-lg-10 col-md-12 col-sm-12">
+								<select asp-for="TwitterCard" class="form-select w-100 rounded">
+									<option value="summary">Summary</option>
+									<option value="summary_large_image">Summary Large Image</option>
+								</select>
+							</div>
+						</div>
+
+						<!-- Twitter Title -->
+						<div class="row mb-3">
+							<label asp-for="TwitterTitle" class="col-lg-2 col-md-4 col-sm-12 mt-2"></label>
+							<div class="col-lg-10 col-md-12 col-sm-12">
+								<input asp-for="TwitterTitle" class="form-control w-100 rounded" />
+							</div>
+						</div>
+
+						<!-- Twitter Description -->
+						<div class="row mb-3">
+							<label asp-for="TwitterDescription" class="col-lg-2 col-md-4 col-sm-12 mt-2"></label>
+							<div class="col-lg-10 col-md-12 col-sm-12">
+								<textarea asp-for="TwitterDescription"
+										  class="form-control w-100 rounded"
+										  rows="3"></textarea>
+							</div>
+						</div>
+
+						<!-- Twitter Image -->
+						<div class="row mb-3">
+							<label asp-for="TwitterImage" class="col-lg-2 col-md-4 col-sm-12 mt-2">Twitter Image</label>
+							<div class="col-lg-10 col-md-12 col-sm-12">
+								<input asp-for="TwitterImage"
+									   type="file" onchange="previewImage(this, '#twitterImagePreview')"
+									   class="form-control w-100 rounded"
+									   accept="image/*" />
+								<div id="twitterImagePreview" class="mt-2">
+									@if (Model != null && !string.IsNullOrEmpty(Model?.TwitterImageLink))
+									{
+										<img style="max-height:200px" class="img-fluid" src="@CommonHelper.GetFullImagePath(Model.TwitterImageLink)" />
+									}
+								</div>
+								<input asp-for="@Model.TwitterImageLink" hidden />
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+				<!-- ===================== ACTION BUTTONS ===================== -->
+				<div class="d-flex justify-content-end gap-2">
+					<button type="submit" class="btn btn-primary">Save</button>
+					<button type="reset" class="btn btn-dark">Reset</button>
+				</div>
+
+			</form>
+
+		</div>
+	</div>
+</div>
+
+<!-- ===================== SCRIPTS ===================== -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="https://cdn.tiny.cloud/1/edgtu08gvdciporvyvz9wt9scvl8azfgs36w5q0sres6kxcu/tinymce/7/tinymce.min.js"></script>
+<script>
+	function generateMetaUrl(input) {
+		const slug = input.value
+			.toLowerCase()
+			.trim()
+			.replace(/[^a-z0-9\s-]/g, '')
+			.replace(/\s+/g, '-')
+			.replace(/-+/g, '-');
+
+		const metaUrlInput = document.getElementById('metaUrl');
+		if (metaUrlInput) {
+			metaUrlInput.value = `blogs-${slug}/`;
+		}
+	}
+
+	tinymce.init({
+		selector: '#BlogEditor',
+		height: 500,
+		menubar: true,
+		branding: false,
+
+		plugins: [
+			'anchor autolink charmap codesample emoticons image link lists media',
+			'searchreplace table visualblocks wordcount fullscreen'
+		],
+
+		toolbar:
+			'undo redo | blocks | bold italic underline | ' +
+			'alignleft aligncenter alignright | bullist numlist | ' +
+			'link image media table | codesample emoticons | fullscreen',
+
+		automatic_uploads: true,
+
+		images_upload_handler: (blobInfo, success, failure) => {
+			const formData = new FormData();
+			formData.append('file', blobInfo.blob(), blobInfo.filename());
+
+			fetch('/upload-image', {
+				method: 'POST',
+				body: formData
+			})
+			.then(response => response.ok ? response.json() : Promise.reject())
+			.then(result => success(result.location))
+			.catch(() => failure('Image upload failed'));
+		},
+
+		setup: function (editor) {
+
+			// ✅ LOAD EXISTING CONTENT (EDIT MODE)
+			editor.on('init', function () {
+				const hiddenContent = document.getElementById('BlogContent');
+				if (hiddenContent && hiddenContent.value) {
+					editor.setContent(hiddenContent.value);
+				}
+			});
+
+			// ✅ SYNC CONTENT ON FORM SUBMIT
+			const form = document.getElementById('blogForm') || document.querySelector('form');
+			if (form) {
+				form.addEventListener('submit', function () {
+					const hiddenField = document.getElementById('BlogContent');
+					if (hiddenField) {
+						hiddenField.value = editor.getContent();
+					}
+				});
+			}
+		}
+	});
+</script>
+

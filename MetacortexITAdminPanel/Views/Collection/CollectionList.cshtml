@@ -1,0 +1,104 @@
+﻿@{
+	ViewData["Title"] = "Slider List";
+}
+@using MetacortexITAdminPanel.Domain;
+@model List<CollectionDTO>;
+<div class="container-fluid">
+	<div class="page-title">
+		<div class="row">
+			<div class="col-6">
+				<h4>Collection List</h4>
+			</div>
+			<div class="col-6">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item">
+						<a asp-action="Index" asp-controller="Dashboard">
+							<svg class="stroke-icon">
+								<use href="/assets/svg/icon-sprite.svg#stroke-home"></use>
+							</svg>
+						</a>
+					</li>
+					<li class="breadcrumb-item"><a asp-action="Index" asp-controller="UserDetails" class="link">Collection</a></li>
+					<li class="breadcrumb-item active"><a asp-action="Index" asp-controller="UserDetails" class="link">Collection List</a></li>
+				</ol>
+			</div>
+		</div>
+	</div>
+</div>
+<div class="container-fluid">
+	<div class="row">
+		<div class="col-sm-12">
+			<div class="card p-3">
+				<div class="card-block row">
+					<div class="col-sm-12 col-lg-12 col-xl-12">
+						<div class="table-responsive custom-scrollbar">
+							<table class="display table-bordered" id="basic-1">
+								<thead>
+									<tr>
+										<th scope="col" class="text-center">Sequence</th>
+										<th scope="col" class="text-center">Collection Name</th>
+										<th scope="col" class="text-center">Category</th>
+										<th scope="col" class="text-center">Actions</th>
+
+									</tr>
+								</thead>
+								<tbody>
+									@if (Model?.Count > 0)
+									{
+										@foreach (var records in Model)
+										{
+											<tr>
+												<td class="text-center">@records.Sequence</td>
+												<td class="text-center">
+													@records.ProductName
+												</td>
+												<td class="text-center">
+													@records.CollectionCategoryName
+												</td>
+												<td class="text-center">
+													<a asp-action="GetCollectionById"
+													   asp-controller="Collection"
+													   asp-route-id="@records.CollectionId"
+													   class="btn btn-sm btn-primary me-1 p-0 d-inline-flex align-items-center justify-content-center"
+													   style="width:32px;height:32px">
+														<i class="fa fa-edit"></i>
+													</a>
+													<button onclick="deleteCollectionRecord(@records.CollectionId)" class="btn btn-sm btn-danger p-0 d-inline-flex align-items-center justify-content-center"
+															style="width:32px;height:32px">
+														<i class="fa fa-trash"></i>
+													</button>
+
+												</td>
+											</tr>
+										}
+									}
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script>
+	function deleteCollectionRecord(collectionId) {
+		if (confirm("Are you sure you want to delete this record?")) {
+			$.ajax({
+				type:"DELETE",
+				url:"/Collection/DeleteCollection",
+			data:{id: collectionId },
+				success:function(response){
+					if(response.success){
+						Swal.fire("Deleted","Record Deleted Successfully!","success").then(function(){
+							location.reload();
+						});
+					}
+				},
+				error:function(err){
+					Swal.fire("Error","Error occurred while deleting record!","error");
+				}
+			});
+		}
+	}
+</script>

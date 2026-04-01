@@ -1,0 +1,90 @@
+﻿@using MetacortexITAdminPanel.Domain;
+@model SliderDTO;
+<div class="page-title">
+    <div class="row container-fluid">
+        <div class="col-6">
+            <h4>Add Slider</h4>
+        </div>
+        <div class="col-6">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item">
+                    <a asp-action="Dashboard" asp-controller="Dashboard">
+                        <svg class="stroke-icon">
+                            <use href="/assets/svg/icon-sprite.svg#stroke-home"></use>
+                        </svg>
+                    </a>
+                </li>
+                <li class="breadcrumb-item active">Add Slider</li>
+            </ol>
+        </div>
+    </div>
+</div>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12">
+            <form asp-action="AddSliderData"
+                  asp-controller="Slider"
+                  method="post"
+                  enctype="multipart/form-data"
+                  class="needs-validation">
+
+                <div class="card">
+                    <div class="card-body">
+                        <input type="hidden" asp-for="SliderId"/>
+                        <!-- Slider Image -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Slider Image
+                            </label>
+                            <input type="file"
+                                   class="form-control col-12"
+                                   accept="image/*" onchange="previewImage(this, '#sliderImagePreview')"
+                                   asp-for="Thumbnail" />
+                            <div id="sliderImagePreview" class="mt-2">
+                                @if (!string.IsNullOrEmpty(Model?.ThumbnailLink))
+                                {
+                                    <img src="@Model.ThumbnailLink" style="max-width: 300px; max-height: 150px;" />
+								}
+                            </div>
+                            <span class="text-danger"></span>
+
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Alternate Text
+                            </label>
+                            <input type="text"
+                                   class="form-control col-12"
+                                   asp-for="AltText"/>
+                            <span class="text-danger"></span>
+                        </div>
+
+                        <!-- Sequence -->
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Sequence
+                            </label>
+                            <input type="number"
+                                   class="form-control col-12"
+                                   step="0.01"
+                                   placeholder="e.g. 1.5"
+                                   asp-for="Sequence"/>
+
+                            <span class="text-danger"></span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end mt-3">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="reset" class="btn btn-dark ms-2">Reset</button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>

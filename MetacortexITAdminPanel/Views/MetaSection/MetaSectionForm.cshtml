@@ -1,0 +1,178 @@
+﻿@using MetacortexITAdminPanel.Helper;
+@using MetacortexITAdminPanel.Common;
+@using MetacortexITAdminPanel.Domain;
+@model MetaDetailsDTO;
+<div class="page-title">
+	<div class="row container-fluid">
+		<div class="col-6">
+			<h4>Add Meta Details</h4>
+		</div>
+		<div class="col-6">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item">
+					<a asp-action="Dashboard" asp-controller="Dashboard">
+						<svg class="stroke-icon">
+							<use href="/assets/svg/icon-sprite.svg#stroke-home"></use>
+						</svg>
+					</a>
+				</li>
+				<li class="breadcrumb-item active">Add Meta Details</li>
+			</ol>
+		</div>
+	</div>
+</div>
+
+<div class="container-fluid">
+	<div class="row">
+		<div class="col-sm-12">
+
+            <form asp-action="SubmitMetaSectionForm"
+                  asp-controller="MetaSection"
+                  method="post"
+                  enctype="multipart/form-data"
+                  class="row p-3 rounded-2 bg-white">
+
+                <!-- PAGE -->
+                <div class="col-12">
+                    <label class="form-label">Select Page</label>
+                    @{var x = Model;}
+                    <select class="form-select" asp-for="PageID" disabled>
+                        <option value="" disabled>Select Page</option>
+                        @foreach (var option in EnumHelper.GetEnumSelectList<Enums.MenuPage>())
+                        {
+                            <option value="@option.Value">@option.Text</option>
+                        }
+                    </select>
+                    <input type="hidden" asp-for="PageID" />
+
+                </div>
+
+                <div class="col-12"><hr /></div>
+
+                <!-- BASIC SEO -->
+                <div class="col-12">
+                    <h6 class="text-primary mb-2">Basic SEO Meta</h6>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Meta Title</label>
+                    <input asp-for="MetaTitle" class="form-control w-100" required />
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Meta Description</label>
+                    <textarea asp-for="MetaDescription" class="form-control w-100" rows="3"  required></textarea>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Meta Keywords</label>
+                    <input asp-for="MetaKeywords" class="form-control w-100"
+                           placeholder="keyword1, keyword2, keyword3" />
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Meta URL</label>
+                    <input asp-for="CanonicalUrl" type="url" class="form-control w-100" />
+                </div>
+
+                <div class="col-12"><hr /></div>
+
+                <!-- OPEN GRAPH -->
+                <div class="col-12">
+                    <h6 class="text-primary mb-2">
+                        Open Graph (Facebook / WhatsApp / Instagram)
+                    </h6>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">OG Title</label>
+                    <input asp-for="OgTitle" class="form-control w-100" />
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">OG Description</label>
+                    <textarea asp-for="OgDescription" class="form-control w-100" rows="3"></textarea>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">OG URL</label>
+                    <input asp-for="OgUrl" type="url" class="form-control w-100" />
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">OG Image</label>
+                    <input asp-for="OgImage" type="file" onchange="previewImage(this, '#ogImagePreview')" class="form-control w-100" accept="image/*" />
+                    <div id="ogImagePreview" class="mt-2">
+                        @if (!string.IsNullOrEmpty(Model?.OgImagePath))
+                        {
+                            <img style="max-height:200px" class="img-fluid" src="@Model?.OgImagePath" />
+                        }
+                    </div>
+                    <div class="form-text">Recommended size: 1200 × 630</div>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">OG Type</label>
+                    <select asp-for="OgType" class="form-select">
+                        <option value="website">Website</option>
+                        <option value="article">Article</option>
+                        <option value="product">Product</option>
+                    </select>
+                </div>
+
+                <div class="col-12"><hr /></div>
+
+                <!-- TWITTER -->
+                <div class="col-12">
+                    <h6 class="text-primary mb-2">Twitter Meta</h6>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Twitter Card Type</label>
+                    <select asp-for="TwitterCard" class="form-select">
+                        <option value="summary">Summary</option>
+                        <option value="summary_large_image">Summary Large Image</option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Twitter Title</label>
+                    <input asp-for="TwitterTitle" class="form-control w-100" />
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Twitter Description</label>
+                    <textarea asp-for="TwitterDescription" class="form-control w-100" rows="3"></textarea>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Twitter Image</label>
+                    <input asp-for="TwitterImage" type="file" onchange="previewImage(this, '#twitterImagePreview')" class="form-control w-100" accept="image/*" />
+                    <div id="twitterImagePreview" class="mt-2">
+                        @if (!string.IsNullOrEmpty(Model?.TwitterImagePath))
+                        {
+                            <img style="max-height:200px" class="img-fluid" src="@Model?.TwitterImagePath" />
+                        }
+                    </div>
+                    <div class="form-text">Recommended size: 1200 × 628</div>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label">Twitter Handle</label>
+                    <input asp-for="TwitterSite" class="form-control w-100" />
+                </div>
+
+                <div class="col-12"><hr /></div>
+
+                <!-- SUBMIT -->
+                <div class="col-12 text-end">
+                    <button type="submit" class="btn btn-primary">
+                        Save Meta Details
+                    </button>
+                </div>
+
+            </form>
+
+		</div>
+	</div>
+</div>

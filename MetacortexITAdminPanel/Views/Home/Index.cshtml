@@ -1,0 +1,49 @@
+﻿@{
+    Layout = "_Layout_auth";
+    ViewData["Title"] = "Login";
+}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12 p-0">
+            <div class="login-card login-dark">
+                <div>
+                    <div class="d-flex justify-content-center"><a class="logo w-25 h-25"><img class="img-fluid for-dark" src="https://passerovitrified.com/public/assets/images/passerologo.svg" alt="looginpage"><img class="img-fluid for-light" src="/assets/images/logo/logo.svg" alt="looginpage"></a></div>
+                    <div class="login-main">
+                        <form class="theme-form" method="get" asp-action="Dashboard" asp-controller="Dashboard">
+                            <h4>Sign in to account</h4>
+                            <p>Enter your email & password to login</p>
+                            <div class="form-group">
+                                <label class="col-form-label">Email Address</label>
+                                <input class="form-control w-100"  type="email" placeholder="Test@gmail.com">
+                            </div>
+                            <div class="form-group">
+                                <label class="col-form-label">Password</label>
+                                <div class="form-input position-relative rounded">
+                                    <input class="form-control rounded w-100" id="password"  type="password" placeholder="*********">
+                                    <div class="show-hide">
+                                        <span class="show" onclick="togglePassword()"></span> <!-- eye icon for show/hide -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group mb-0">
+                                <div class="checkbox p-0">
+                                    <input id="checkbox1" type="checkbox">
+                                </div><a asp-action="ForgotPassword" asp-controller="Account" class="link">Forgot Password?</a>
+
+                                <div class="text-end mt-3">
+                                    <button class="btn btn-primary btn-block w-100" type="submit">Log in</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section BodyEndScript {
+    <script src="~/view-js/add-user.js"></script>
+}
+

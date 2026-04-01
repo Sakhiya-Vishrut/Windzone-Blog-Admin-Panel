@@ -1,0 +1,100 @@
+﻿@* @using MetacortexITAdminPanel.Common;
+@using MetacortexITAdminPanel.Helper;
+@using MetacortexITAdminPanel.ViewModels;
+@using MetacortexITAdminPanel.Domain.DataModels;
+@model BlogListViewModel; *@
+@using MetacortexITAdminPanel.Domain;
+@model List<NewsEventDTO>;
+@{
+    ViewData["Title"] = "Blog List";
+}
+<div class="container-fluid">
+    <div class="page-title">
+        <div class="row">
+            <div class="col-6">
+                <h4>Blog Category List</h4>
+            </div>
+            <div class="col-6">
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item">
+                        <a asp-action="Index" asp-controller="Dashboard">
+                            <svg class="stroke-icon">
+                                <use href="/assets/svg/icon-sprite.svg#stroke-home"></use>
+                            </svg>
+                        </a>
+                    </li>
+                    <li class="breadcrumb-item"><a asp-action="Index" asp-controller="UserDetails" class="link">Blog-Category</a></li>
+                    <li class="breadcrumb-item active"><a asp-action="Index" asp-controller="UserDetails" class="link">Blog Category Details</a></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card p-3">
+                <div class="card-block row">
+                    <div class="col-sm-12 col-lg-12 col-xl-12">
+                        <div class="table-responsive custom-scrollbar">
+                            <table class="display table-bordered" id="basic-1">
+                                <thead>
+                                    <tr>
+                                        <th scope="col" class="text-center">No</th>
+                                        <th scope="col" class="text-center">Blog Title </th>
+                                        <th scope="col" class="text-center">Actions</th>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @{
+                                        int rowCount = 1;
+                                    }
+                                    @foreach (var record in Model)
+                                    {
+                                        <tr>
+                                            <th scope="row" class="text-center table-data">@rowCount</th>
+                                            <td class="text-center table-data">@record.BlogTitle</td>
+                                            <td class="text-center col-fix table-data">
+                                                <ul class="action d-flex justify-content-center">
+                                                    <a class="bg-primary m-2 rounded btn" asp-route-blogId=@record.BlogId asp-action="EditBlog" asp-controller="Blog">
+                                                        <i class="fa fa-pencil-square-o text-white" aria-hidden="true"></i>
+                                                    </a>
+                                                    <a class="bg-danger m-2 rounded btn" blog-id=@record.BlogId onclick="deleteBlogRecord(this)"><i class="fa fa-trash-o text-white" aria-hidden="true"></i></a>
+                                                </ul>
+                                            </td>
+                                        </tr>
+                                        rowCount++;
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section BodyEndScript {
+    <script>
+        function deleteBlogRecord(deleteButton) {
+            var BlogRecordId = deleteButton.getAttribute("blog-id");
+            console.log(BlogRecordId);
+            if (confirm("Are you sure,you want to delete this record?")) {
+                $.ajax({
+                    url: "/Blog/DeleteBlogRecord",
+                    type: "POST",
+                    data: { blogId: BlogRecordId },
+                    success: function (data) {
+                        window.location.reload();
+                    },
+                    error: function (req, status, err) {
+                        alert("Error in deleting blog record");
+                    }
+                });
+            }
+        }
+        var getUserDeleteModel = "@Url.RouteUrl("UserDelete")";
+    </script>
+    <script src="~/view-js/user-list.js"></script>
+}
